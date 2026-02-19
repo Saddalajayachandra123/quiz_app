@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="login-card" id="loginCard">
+            <div class="card-header">
+                <h1>Student Login</h1>
+                <p>Enter your credentials to access quizzes</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <p class="error-message hidden" id="errorMessage">Invalid credentials!</p>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+
+        <!-- Test Selection Screen -->
+        <div class="test-selection-card hidden" id="testSelectionCard">
+            <div class="card-header">
+                <h1>Select Your Test</h1>
+                <p>Welcome, <span id="studentName"></span>!</p>
+            </div>
+            <div class="test-grid">
+                <div class="test-card" data-test="html-intro">
+                    <h3>HTML Introduction</h3>
+                    <p>10 Questions • Easy</p>
+                    <button class="btn btn-select">Start Test</button>
+                </div>
+                <div class="test-card" data-test="html-basics">
+                    <h3>HTML Basics</h3>
+                    <p>10 Questions • Medium</p>
+                    <button class="btn btn-select">Start Test</button>
+                </div>
+                <div class="test-card" data-test="html-hard">
+                    <h3>HTML Hard Topics</h3>
+                    <p>10 Questions • Hard</p>
+                    <button class="btn btn-select">Start Test</button>
+                </div>
+            </div>
+            <button class="btn btn-logout" id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-card hidden" id="quizCard">
+            <div class="quiz-header">
+                <div class="header-top">
+                    <h2 id="testTitle">Quiz</h2>
+                    <span class="student-info" id="studentInfo"></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <p class="question-counter" id="questionCounter">Question 1 of 10</p>
+            </div>
+            
+            <div class="quiz-body">
+                <h3 class="question" id="question">Loading question...</h3>
+                <div class="options" id="options"></div>
+            </div>
+            
+            <div class="quiz-footer">
+                <button class="btn btn-submit" id="submitBtn" disabled>Submit Answer</button>
+                <button class="btn btn-next hidden" id="nextBtn">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="result-card hidden" id="resultCard">
+            <div class="result-content">
+                <h1>Test Complete! 🎉</h1>
+                <div class="result-info">
+                    <p><strong>Student:</strong> <span id="resultStudent"></span></p>
+                    <p><strong>Test:</strong> <span id="resultTest"></span></p>
+                </div>
+                <div class="score-circle">
+                    <span class="score-text" id="scoreText">0/10</span>
+                </div>
+                <p class="percentage" id="percentage">0%</p>
+                <p class="score-message" id="scoreMessage"></p>
+                <div class="result-actions">
+                    <button class="btn btn-restart" id="restartBtn">Take Another Test</button>
+                    <button class="btn btn-logout-result" id="logoutResultBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
